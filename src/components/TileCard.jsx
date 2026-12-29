@@ -16,6 +16,8 @@ export default function TileCard({ tile, onLike, onOpenVideo, onImageError }) {
   const thumbnail = isVideo
     ? getYouTubeThumbnail(tile.youtubeUrl)
     : tile.imageUrl;
+  const localFallback = LOCAL_FALLBACKS[tile.order];
+  const imageSource = thumbnail || localFallback || FALLBACK_IMAGE;
 
   const handleCardClick = () => {
     if (isVideo && tile.youtubeUrl) {
@@ -27,8 +29,16 @@ export default function TileCard({ tile, onLike, onOpenVideo, onImageError }) {
     if (event.currentTarget.dataset.fallbackApplied) return;
 
     event.currentTarget.dataset.fallbackApplied = 'true';
-    event.currentTarget.src = LOCAL_FALLBACKS[tile.order] ?? FALLBACK_IMAGE;
-    onImageError?.({ id: tile.id, order: tile.order, imageUrl: thumbnail });
+    const fallbackImage = localFallback && localFallback !== thumbnail
+      ? localFallback
+      : FALLBACK_IMAGE;
+
+    event.currentTarget.src = fallbackImage;
+    onImageError?.({
+      id: tile.id,
+      order: tile.order,
+      imageUrl: thumbnail || tile.imageUrl,
+    });
   };
 
   return (
@@ -40,10 +50,10 @@ export default function TileCard({ tile, onLike, onOpenVideo, onImageError }) {
     >
       {/* Top Image / Thumbnail Area */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
-        {thumbnail ? (
+        {imageSource ? (
           <img
-            src={thumbnail}
-            alt={tile.title}
+            src={imageSource}
+            alt={tile.title || 'STEM content tile'}
             className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
             loading="lazy"
             onError={handleImageError}

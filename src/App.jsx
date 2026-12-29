@@ -92,6 +92,7 @@ export default function App() {
                   key={filter}
                   type="button"
                   onClick={() => setActiveFilter(filter)}
+                  aria-pressed={isActive}
                   className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                     isActive
                       ? 'bg-indigo-600 text-white shadow-sm'
