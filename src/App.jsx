@@ -19,14 +19,19 @@ export default function App() {
     return tiles.filter((tile) => tile.category === activeFilter);
   }, [tiles, activeFilter]);
 
-  const handleImageError = ({ id, imageUrl }) => {
+  const handleImageError = ({ id, order, imageUrl }) => {
     setFailedImages((current) => {
       if (current.some((item) => item.id === id)) return current;
-      return [...current, { id, imageUrl }];
+      return [...current, { id, order, imageUrl }];
     });
 
     if (import.meta.env.DEV) {
-      console.warn(`[Tile image fallback] tile=${id}`, { imageUrl });
+      console.warn(
+        '[Tile image fallback]',
+        'tile.id:', id,
+        'tile.order:', order,
+        'tile.imageUrl:', imageUrl
+      );
     }
   };
 

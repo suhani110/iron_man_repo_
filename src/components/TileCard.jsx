@@ -3,6 +3,13 @@ import { getYouTubeThumbnail } from '../utils/youtube';
 
 const FALLBACK_IMAGE =
   'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 600%22%3E%3Crect width=%22800%22 height=%22600%22 fill=%22%23e2e8f0%22/%3E%3Cpath d=%22M0 475 205 285l132 120 122-137 341 207v125H0z%22 fill=%22%23cbd5e1%22/%3E%3Ccircle cx=%22582%22 cy=%22192%22 r=%2270%22 fill=%22%2394a3b8%22/%3E%3Cpath d=%22M260 95h280M400 95v100%22 stroke=%22%23475569%22 stroke-width=%2218%22 stroke-linecap=%22round%22/%3E%3C/svg%3E';
+const LOCAL_FALLBACKS = {
+  1: '/images/ai-gesture.svg',
+  2: '/images/sumo-robot.svg',
+  3: '/images/block-coding.svg',
+  4: '/images/electronics-lab.svg',
+  5: '/images/arcade-game.svg',
+};
 
 export default function TileCard({ tile, onLike, onOpenVideo, onImageError }) {
   const isVideo = tile.type === 'video';
@@ -20,8 +27,8 @@ export default function TileCard({ tile, onLike, onOpenVideo, onImageError }) {
     if (event.currentTarget.dataset.fallbackApplied) return;
 
     event.currentTarget.dataset.fallbackApplied = 'true';
-    event.currentTarget.src = FALLBACK_IMAGE;
-    onImageError?.({ id: tile.id, imageUrl: thumbnail });
+    event.currentTarget.src = LOCAL_FALLBACKS[tile.order] ?? FALLBACK_IMAGE;
+    onImageError?.({ id: tile.id, order: tile.order, imageUrl: thumbnail });
   };
 
   return (
